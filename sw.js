@@ -1,6 +1,6 @@
-const CACHE = 'safespace-shell-v4';
+const CACHE = 'themis-shell-v5';
 const BASE = new URL('.', self.location.href).pathname;
-const SHELL = [BASE,BASE+'check-status/',BASE+'admin/',BASE+'style.css?v=4',BASE+'i18n.js?v=4',BASE+'app.js?v=4',BASE+'manifest.json',BASE+'icon.svg'];
+const SHELL = [BASE,BASE+'check-status/',BASE+'admin/',BASE+'style.css?v=5',BASE+'i18n.js?v=5',BASE+'app.js?v=5',BASE+'manifest.json',BASE+'icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
