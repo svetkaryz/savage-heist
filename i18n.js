@@ -4,7 +4,7 @@
     'No account needed':'Бүртгэл шаардлагагүй',
     'Quick exit':'Шуурхай гарах',
     'Quick exit to a neutral page':'Төвийг сахисан хуудас руу шууд гарах',
-    'SafeSpace home':'SafeSpace нүүр хуудас',
+    'Themis home':'Themis нүүр хуудас',
     'Select language':'Хэл сонгох',
     'Switch to English':'Англи хэлээр харах',
     'Switch to Mongolian':'Монгол хэлээр харах',
@@ -257,7 +257,7 @@
     language = next === 'mn' ? 'mn' : 'en';
     try { localStorage.setItem('safespace-language', language); } catch {}
     document.documentElement.lang = language;
-    document.title = language === 'mn' ? 'SafeSpace — Та бидэнд хэлж болно' : 'SafeSpace — You can tell us';
+    document.title = language === 'mn' ? 'Themis — Та бидэнд хэлж болно' : 'Themis — You can tell us';
   }
   window.SafeSpaceI18n = {apply,set,translate,get language(){return language;}};
   document.documentElement.lang = language;
