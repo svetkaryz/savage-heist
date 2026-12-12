@@ -1,4 +1,4 @@
-const CACHE = 'safespace-shell-v1';
+const CACHE = 'safespace-shell-v2';
 const BASE = new URL('.', self.location.href).pathname;
 const SHELL = [BASE,BASE+'check-status/',BASE+'admin/',BASE+'style.css',BASE+'app.js',BASE+'manifest.json',BASE+'icon.svg'];
 self.addEventListener('install', event => {
