@@ -1,6 +1,6 @@
 # SafeSpace school reporting portal
 
-A mobile-first Progressive Web App prototype for an anonymous school bullying report flow. It includes a student report form, a case-code follow-up thread, and a counselor dashboard.
+A lightweight, mobile-first PWA prototype for anonymous school bullying reports. Student pages, report follow-up, and the counselor demo support English and Mongolian. Locations and requested support are write-in fields. Students can attach images, audio, or other files, and record an audio message where the browser supports microphone recording.
 
 ## Run locally
 
@@ -10,20 +10,14 @@ Serve this directory from a local web server (service workers do not work from `
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The reporting form is at `/`, student follow-up is at `/check-status/`, and the counselor workspace is at `/admin/`.
+Open `http://localhost:8000`. Student follow-up is at `/check-status/`, and the counselor demo is at `/admin/`.
 
-The demo counselor login is `counselor` / `schoolhelp`. Reports are kept in IndexedDB in the same browser and on the same device. The demo does not transmit reports to a school or sync data across devices. The administrator login is only a UI demonstration and is not access control.
+## Privacy and deployment limits
 
-## Before real school use
+The app does not set tracking cookies, analytics, public report feeds, comment sections, visitor lists, or leaderboards. Reports stay in IndexedDB in the same browser and device; they are not transmitted or synced to school staff. GitHub Pages and other web hosts may process connection logs outside this front-end, so the app cannot guarantee that no hosting-level visitor logs exist.
 
-This is a front-end prototype, not a production reporting system. Do not collect real student reports with it. Production use needs a school-approved backend and data-protection review, including server-side counselor authentication and authorization, encrypted database and file storage, secure case-code verification, retention/deletion controls, abuse prevention, incident response, and an accessible human support process. Configure hosting and infrastructure not to retain student submission IP addresses, user-agent strings, or device fingerprints. No client-side app can guarantee that hosting, network, or browser infrastructure does not log connection data.
+This is a demo, not a secure student reporting service. The counselor sign-in is only a UI demonstration, browser storage is not encrypted, and reports on a shared device may be exposed to someone with access to that browser. Do not collect real student reports with this version. Real use requires a school-approved backend, secure counselor authentication and authorization, protected evidence storage, retention/deletion controls, abuse prevention, and review of host logging and data-protection practices.
 
-The current app uses local browser storage, has a sample counselor password in the UI, and does not encrypt stored records. Image files are re-encoded in the browser where supported to remove common metadata; if decoding fails the original file is kept, so metadata removal is not guaranteed. Local demo reports can disappear if browser data is cleared. The offline shell only caches app files; reports and follow-up are not synchronized.
+Images are resized and re-encoded in the browser where supported. Other file types are attached as provided and may contain identifying details. No image metadata removal is guaranteed if browser image decoding fails. The app shell has no external font or video dependencies; actual load time depends on hosting and network conditions.
 
-Emergency contact numbers shown in the interface (101 fire, 102 police, 103 ambulance, 108 child helpline) are for Mongolia. Replace these for the school’s country and region before deployment.
-
-## Included files
-
-- `index.html`, `check-status/index.html`, `admin/index.html`: direct route shells for static hosting.
-- `app.js`, `style.css`: student, follow-up, and counselor experiences.
-- `manifest.json`, `sw.js`, `icon.svg`: installable PWA shell and offline app assets.
+Emergency numbers in the interface (101 fire, 102 police, 103 ambulance, 108 child helpline) are for Mongolia. Replace these for the school’s region before any real deployment.
