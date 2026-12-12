@@ -1,17 +1,29 @@
-# Savage Heist — Cold Storage
+# SafeSpace school reporting portal
 
-A one-mission, turn-based stealth puzzle that runs as a static website. No build step or server is required.
+A mobile-first Progressive Web App prototype for an anonymous school bullying report flow. It includes a student report form, a case-code follow-up thread, and a counselor dashboard.
 
-## Play locally
+## Run locally
 
-Open `index.html` in a modern browser. Select **Start Heist** or press Enter/Space to begin. The opening explains the goal and controls. Use WASD or the arrow keys to move one tile, or tap an adjacent floor tile. Red tiles show the guard's current sight. At 25% heat, the guard hunts you; at 100%, the run ends. A decoy pulls the guard to its spot for three turns, then it walks back to patrol. Select **Noise decoy**, then choose a floor tile you can reach in four moves, away from the guard. Press Escape to cancel the selected tool. If you lose, the result says whether the guard caught Rook or the heat maxed out.
+Serve this directory from a local web server (service workers do not work from `file://`). For example:
 
-Reach the amber ledger, then return to the green EXIT tile. The guard moves after every action. A decoy pulls him to its spot for three turns; place it on open floor, away from him. Score starts at 1,000; heat and turns lower it. Your best score is saved in this browser.
+```sh
+python3 -m http.server 8000
+```
 
-## Publish
+Open `http://localhost:8000`. The reporting form is at `/`, student follow-up is at `/check-status/`, and the counselor workspace is at `/admin/`.
 
-The game is made of `index.html`, `style.css`, and `game.js`, so it can be hosted as a static site. Upload the three files to a static web host or serve this folder from any static hosting provider. The display fonts load from Google Fonts when online; the page has local system font fallbacks.
+The demo counselor login is `counselor` / `schoolhelp`. Reports are kept in IndexedDB in the same browser and on the same device. The demo does not transmit reports to a school or sync data across devices. The administrator login is only a UI demonstration and is not access control.
 
-## Current build
+## Before real school use
 
-This is the first playable slice: one crew member, one job, one patrol, and a two-decoy loadout. It includes a skippable opening animation, an in-game plain-language guide, a visible sight zone, human character sprites, and a saved best score. More missions and guard patterns, sound options, device testing, and a final visual pass are still planned.
+This is a front-end prototype, not a production reporting system. Do not collect real student reports with it. Production use needs a school-approved backend and data-protection review, including server-side counselor authentication and authorization, encrypted database and file storage, secure case-code verification, retention/deletion controls, abuse prevention, incident response, and an accessible human support process. Configure hosting and infrastructure not to retain student submission IP addresses, user-agent strings, or device fingerprints. No client-side app can guarantee that hosting, network, or browser infrastructure does not log connection data.
+
+The current app uses local browser storage, has a sample counselor password in the UI, and does not encrypt stored records. Image files are re-encoded in the browser where supported to remove common metadata; if decoding fails the original file is kept, so metadata removal is not guaranteed. Local demo reports can disappear if browser data is cleared. The offline shell only caches app files; reports and follow-up are not synchronized.
+
+Emergency contact numbers shown in the interface (101 fire, 102 police, 103 ambulance, 108 child helpline) are for Mongolia. Replace these for the school’s country and region before deployment.
+
+## Included files
+
+- `index.html`, `check-status/index.html`, `admin/index.html`: direct route shells for static hosting.
+- `app.js`, `style.css`: student, follow-up, and counselor experiences.
+- `manifest.json`, `sw.js`, `icon.svg`: installable PWA shell and offline app assets.
