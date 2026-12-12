@@ -1,4 +1,4 @@
-# SafeSpace school reporting portal
+# Themis school reporting portal
 
 A lightweight, mobile-first PWA prototype for anonymous school bullying reports. Student pages, report follow-up, and the counselor demo support English and Mongolian. Locations and requested support are write-in fields. Students can attach images, audio, or other files, and record an audio message where the browser supports microphone recording.
 
