@@ -43,6 +43,7 @@
     'What kind of support would help?':'Ямар тусламж танд хэрэгтэй вэ?',
     'Tell us what would help you feel safer or supported.':'Танд аюулгүй, дэмжлэгтэй байхад юу туслахыг бичнэ үү.',
     'You can write anything that would be helpful.':'Танд хэрэгтэй гэж бодсон зүйлээ чөлөөтэй бичээрэй.',
+    'Write anything that would help you feel supported. No support choices are required.':'Танд ямар дэмжлэг хэрэгтэйг чөлөөтэй бичээрэй. Сонголт хийх шаардлагагүй.',
     'Choose any':'Тохирохыг сонгоно уу',
     'Classroom':'Анги',
     'Hallway':'Коридор',
